@@ -30,7 +30,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "test.db"))
     monkeypatch.setenv(
         "CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,https://bugget-tracker.vercel.app",
+        "http://localhost:5173,http://127.0.0.1:5173,https://bugget-tracker.vercel.app,https://budget-tracker.vercel.app",
     )
 
     import config

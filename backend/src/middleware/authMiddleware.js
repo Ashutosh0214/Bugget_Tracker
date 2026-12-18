@@ -1,5 +1,13 @@
 import jwt from 'jsonwebtoken';
 
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || !secret.trim()) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+  return secret;
+};
+
 export const protect = (req, res, next) => {
   let token;
 
@@ -9,7 +17,7 @@ export const protect = (req, res, next) => {
   ) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'spendzy_secret_key');
+      const decoded = jwt.verify(token, getJwtSecret());
       req.user = decoded; // Contains id, email, name
       next();
     } catch (error) {

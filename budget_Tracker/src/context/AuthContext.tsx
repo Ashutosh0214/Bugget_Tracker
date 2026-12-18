@@ -41,11 +41,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           const res = await authApi.getMe();
           if (active && version === sessionVersion.current) setUser(res.user);
         } catch (error: unknown) {
+          const status = typeof error === 'object' && error !== null && 'status' in error ? Number((error as { status?: number }).status) : undefined;
+          const isAuthFailure = status === 401 || status === 403;
           console.warn(
-            'Session expired or invalid token:',
+            isAuthFailure ? 'Session expired or invalid token:' : 'Unable to validate session; keeping current token:',
             error instanceof Error ? error.message : 'Unknown authentication error',
           );
-          if (active && version === sessionVersion.current) logout();
+          if (active && version === sessionVersion.current && isAuthFailure) logout();
         }
       }
       if (active && version === sessionVersion.current) setLoading(false);

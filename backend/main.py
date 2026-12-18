@@ -27,15 +27,6 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS Middleware configuration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=list(settings.cors_origins),
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
-)
-
 # Include Routers
 app.include_router(auth_router.router)
 app.include_router(oauth_router.router)
@@ -86,6 +77,16 @@ def root():
         "status": "running",
         "docs": "/docs"
     }
+
+# Wrap the entire ASGI application so unhandled-error responses also receive
+# CORS headers. Inner middleware runs inside Starlette's ServerErrorMiddleware.
+app = CORSMiddleware(
+    app=app,
+    allow_origins=list(settings.cors_origins),
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 
 if __name__ == "__main__":
     import uvicorn

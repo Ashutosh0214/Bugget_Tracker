@@ -41,6 +41,8 @@ export interface SidebarProps {
   mode?: 'light' | 'dark';
   onToggleMode?: () => void;
   onExitDashboard?: () => void;
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
 }
 
 export default function Sidebar({ 
@@ -48,7 +50,9 @@ export default function Sidebar({
   onSelectTab, 
   collapsed = false, 
   onToggleCollapse,
-  onExitDashboard
+  onExitDashboard,
+  mobileOpen = false,
+  onMobileClose
 }: SidebarProps) {
   const { user } = useAuth();
   const userName = user?.name.trim() || 'User';
@@ -60,8 +64,10 @@ export default function Sidebar({
     .toUpperCase() || 'U';
 
   return (
-    <aside 
-      className={`relative flex flex-col h-screen bg-card border-r border-border transition-all duration-300 z-30 select-none ${
+    <>
+    {mobileOpen && <button type="button" aria-label="Close navigation" onClick={onMobileClose} className="fixed inset-0 z-40 bg-black/50 md:hidden" />}
+    <aside
+      className={`${mobileOpen ? 'fixed inset-y-0 left-0 flex' : 'hidden md:flex'} flex-col h-screen bg-card border-r border-border transition-all duration-300 z-50 select-none ${
         collapsed ? 'w-20' : 'w-64'
       }`}
     >
@@ -198,5 +204,6 @@ export default function Sidebar({
         )}
       </div>
     </aside>
+    </>
   );
 }

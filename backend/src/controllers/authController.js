@@ -2,10 +2,18 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { run, get } from '../config/db.js';
 
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || !secret.trim()) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+  return secret;
+};
+
 const generateToken = (user) => {
   return jwt.sign(
     { id: user.id, email: user.email, name: user.name },
-    process.env.JWT_SECRET || 'spendzy_secret_key',
+    getJwtSecret(),
     { expiresIn: '30d' }
   );
 };

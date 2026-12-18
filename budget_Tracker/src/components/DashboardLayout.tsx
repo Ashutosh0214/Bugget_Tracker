@@ -32,6 +32,7 @@ import {
   X,
   RotateCcw,
   CalendarDays,
+  Menu,
 } from 'lucide-react';
 
 export interface DashboardLayoutProps {
@@ -204,6 +205,7 @@ export default function DashboardLayout({ mode = 'light', newAccount = false, ac
   const { user, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [transactions, setTransactions] = useState<TransactionData[]>([]);
   const [transactionsLoading, setTransactionsLoading] = useState<boolean>(true);
   const [transactionsError, setTransactionsError] = useState<string>('');
@@ -842,7 +844,9 @@ export default function DashboardLayout({ mode = 'light', newAccount = false, ac
       {/* Left Sidebar */}
       <Sidebar 
         activeTab={activeTab}
-        onSelectTab={handleSelectTab}
+        onSelectTab={(tab) => { handleSelectTab(tab); setMobileSidebarOpen(false); }}
+        mobileOpen={mobileSidebarOpen}
+        onMobileClose={() => setMobileSidebarOpen(false)}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
         mode={mode}
@@ -854,7 +858,10 @@ export default function DashboardLayout({ mode = 'light', newAccount = false, ac
       <div className="flex-1 flex flex-col h-screen overflow-hidden bg-muted/20">
         
         {/* Top Header Bar */}
-        <header className="h-16 px-6 border-b border-border bg-card/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0 z-20">
+        <header className="h-16 px-3 sm:px-6 border-b border-border bg-card/80 backdrop-blur-md flex items-center justify-between gap-2 shrink-0 z-20">
+          <button type="button" onClick={() => setMobileSidebarOpen(true)} className="rounded-xl border border-border p-2 text-muted-foreground hover:bg-muted md:hidden" aria-label="Open navigation">
+            <Menu className="h-4 w-4" />
+          </button>
           <div className="flex items-center gap-3 flex-1 max-w-md">
             <div className="relative w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -904,7 +911,7 @@ export default function DashboardLayout({ mode = 'light', newAccount = false, ac
         </header>
 
         {/* Dynamic Tab Body */}
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
+        <main className="min-w-0 flex-1 overflow-y-auto p-3 sm:p-6 space-y-6">
           
           {/* TAB 1: DASHBOARD OVERVIEW */}
           {activeTab === 'dashboard' && (

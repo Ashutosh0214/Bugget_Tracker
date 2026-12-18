@@ -3,7 +3,7 @@ import { LoaderCircle } from 'lucide-react';
 import { socialApi, SocialProvider } from '@/lib/api';
 import { startSocialLogin } from '@/lib/socialAuth';
 
-export default function SocialLoginButtons({ disabled = false, linking = false, onBusyChange, providersToShow = ['google', 'apple', 'github'] }: {
+export default function SocialLoginButtons({ disabled = false, linking = false, onBusyChange, providersToShow = ['google', 'github'] }: {
   disabled?: boolean; linking?: boolean; onBusyChange?: (busy: boolean) => void; providersToShow?: SocialProvider[];
 }) {
   const [providers, setProviders] = useState<Partial<Record<SocialProvider, { enabled: boolean }>>>({});
